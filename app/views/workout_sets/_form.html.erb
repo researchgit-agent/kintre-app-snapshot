@@ -1,0 +1,25 @@
+<%= form_with model: [workout_log, workout_set], id: "workout_set_form_tag_#{workout_log.id}" do |f| %>
+  <% if workout_set.errors.any? %>
+    <div class="error-messages">
+      <ul>
+        <% workout_set.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="inline-form">
+    <div class="field">
+      <%= f.label :weight, "重量 (kg)" %>
+      <%= f.number_field :weight, step: 0.5, min: 0, value: workout_set.weight %>
+    </div>
+
+    <div class="field">
+      <%= f.label :reps, "回数" %>
+      <%= f.number_field :reps, min: 1, value: workout_set.reps %>
+    </div>
+
+    <%= f.submit "セット追加" %>
+  </div>
+<% end %>

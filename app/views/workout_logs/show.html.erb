@@ -1,0 +1,55 @@
+<h1><%= @workout_log.exercise.name %></h1>
+<p class="workout-date"><%= @workout_log.performed_on.strftime("%Y年%m月%d日") %></p>
+
+<div class="exercise-card" data-controller="interval-timer weight-level">
+  <div class="weight-level-control">
+    <div class="weight-level-inputs">
+      <label>低 <input type="number" step="0.5" min="0" class="weight-preset-input" data-weight-level-target="low" placeholder="kg"></label>
+      <label>中 <input type="number" step="0.5" min="0" class="weight-preset-input" data-weight-level-target="mid" placeholder="kg"></label>
+      <label>高 <input type="number" step="0.5" min="0" class="weight-preset-input" data-weight-level-target="high" placeholder="kg"></label>
+    </div>
+    <div class="weight-level-slider">
+      <input type="range" min="0" max="2" value="2" step="1"
+             data-weight-level-target="slider"
+             data-action="input->weight-level#change">
+      <span class="weight-level-current" data-weight-level-target="label">高重量</span>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>セット</th>
+        <% if @workout_log.exercise.equipment_options? %><th>器具</th><% end %>
+        <th>重量 (kg)</th>
+        <th>回数</th>
+        <th>完了</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="workout_sets_<%= @workout_log.id %>">
+      <% @workout_log.workout_sets.order(:set_number).each do |set| %>
+        <%= render partial: "workout_sets/workout_set", locals: { workout_set: set } %>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= button_to "セット追加", workout_log_workout_sets_path(@workout_log), class: "btn btn-sm", style: "margin-top: 0.5rem;" %>
+
+  <div class="interval-overlay" data-interval-timer-target="overlay" style="display: none;">
+    <div class="interval-modal">
+      <h3>インターバル</h3>
+      <div class="timer-display" data-interval-timer-target="display">01:00</div>
+      <div class="timer-controls">
+        <button data-action="interval-timer#subtract" class="btn btn-reset">-10s</button>
+        <button data-action="interval-timer#stop" class="btn btn-stop">停止</button>
+        <button data-action="interval-timer#reset" class="btn btn-reset">リセット</button>
+        <button data-action="interval-timer#add" class="btn">+10s</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="actions" style="margin-top: 2rem;">
+  <%= link_to "この日の記録に戻る", daily_workout_path(date: @workout_log.performed_on) %>
+</div>

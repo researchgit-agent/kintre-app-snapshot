@@ -1,0 +1,42 @@
+<% exercise = workout_set.workout_log.exercise %>
+<tr id="<%= dom_id(workout_set) %>" data-controller="inline-edit">
+  <td>セット <%= workout_set.set_number %></td>
+  <input type="hidden"
+      name="workout_sets[][id]"
+      value="<%= workout_set.id %>">
+  <% if exercise.equipment_options? %>
+    <td>
+      <select name="workout_sets[][equipment_type]" class="inline-select" data-action="change->inline-edit#submit">
+        <option value="">選択</option>
+        <% exercise.equipment_types.each do |type| %>
+          <option value="<%= type %>" <%= "selected" if workout_set.equipment_type == type %>>
+            <%= type %>
+          </option>
+        <% end %>
+      </select>
+    </td>
+  <% end %>
+  <td>
+    <input type="number"
+      name="workout_sets[][weight]"
+      value="<%= workout_set.weight %>"
+      step="0.1"
+      min="0"
+      class="inline-input"
+      data-action="change->inline-edit#submit">
+  </td>
+  <td>
+    <input type="number"
+      name="workout_sets[][reps]"
+      value="<%= workout_set.reps %>"
+      min="1"
+      class="inline-input"
+      data-action="change->inline-edit#submit">
+  </td>
+  <td class="td-check">
+    <span class="check-btn" data-action="click->interval-timer#complete">&#x2714;</span>
+  </td>
+  <td>
+    <%= link_to "削除", workout_set_path(workout_set), data: { turbo_method: :delete}, class: "btn btn-delete btn-sm" %>
+  </td>
+</tr>

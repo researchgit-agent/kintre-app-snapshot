@@ -1,0 +1,383 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+/* Reset & Base */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #333;
+  background: #f8f9fa;
+}
+
+/* Navigation */
+.main-nav {
+  background: #2c3e50;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.nav-links { display: flex; gap: 1.5rem; }
+.main-nav a {
+  color: #ecf0f1;
+  text-decoration: none;
+  font-weight: 500;
+}
+.main-nav a:hover { color: #fff; text-decoration: underline; }
+.nav-user { display: flex; align-items: center; gap: 0.75rem; }
+.nav-email { color: #bdc3c7; font-size: 0.85rem; }
+.btn-logout {
+  background: transparent;
+  color: #ecf0f1;
+  border: 1px solid #ecf0f1;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.btn-logout:hover { background: rgba(255,255,255,0.1); }
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Flash Messages */
+.flash {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+.flash-notice { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.flash-alert { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  background: #fff;
+}
+th, td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+th { background: #e9ecef; font-weight: 600; }
+
+/* Forms */
+.field { margin-bottom: 1rem; }
+.field label { display: block; margin-bottom: 0.3rem; font-weight: 500; }
+.field input, .field select {
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 100%;
+  max-width: 300px;
+}
+.inline-form { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+.inline-form .field { margin-bottom: 0; }
+.actions { margin-top: 1rem; }
+.actions a { margin-left: 0.5rem; }
+
+/* Buttons */
+.btn, input[type="submit"], button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: #3498db;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.btn:hover, input[type="submit"]:hover, button:hover { background: #2980b9; }
+button[value="delete"], button.btn-delete { background: #e74c3c; }
+button[value="delete"]:hover, button.btn-delete:hover { background: #c0392b; }
+
+/* Error Messages */
+.error-messages { background: #f8d7da; padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem; }
+.error-messages ul { margin: 0; padding-left: 1.5rem; }
+
+/* Exercise Card */
+.exercise-card {
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.exercise-card h2 { margin: 0; font-size: 1.2rem; }
+.exercise-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.exercise-card-actions { display: flex; align-items: center; gap: 0.25rem; }
+.btn-move {
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: #666;
+  line-height: 1;
+}
+.btn-move:hover { background: #eee; color: #333; }
+.btn-sm { padding: 0.25rem 0.6rem; font-size: 0.8rem; }
+
+/* Check button */
+.check-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ddd;
+  color: #999;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  user-select: none;
+  line-height: 1;
+}
+.check-btn:hover { background: #ccc; color: #666; }
+.check-btn.checked {
+  background: #27ae60;
+  color: #fff;
+}
+.td-check { text-align: center; }
+
+/* Interval Timer Overlay */
+.interval-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.interval-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem 3rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.interval-modal h3 { margin-top: 0; }
+.timer-display {
+  font-size: 3.5rem;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+  margin: 1rem 0;
+}
+.timer-controls { display: flex; gap: 0.5rem; justify-content: center; }
+.btn-stop { background: #e67e22; }
+.btn-stop:hover { background: #d35400; }
+.btn-reset { background: #95a5a6; }
+.btn-reset:hover { background: #7f8c8d; }
+
+/* Add Menu Section */
+.add-menu-section { margin: 1.5rem 0; }
+.exercise-list {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 0.75rem;
+}
+.exercise-list h3 { margin-top: 0; }
+.exercise-select-form { display: inline-block; margin: 0.25rem; }
+.btn-exercise {
+  background: #ecf0f1;
+  color: #2c3e50;
+  border: 1px solid #bdc3c7;
+}
+.btn-exercise:hover { background: #d5dbdb; }
+.btn-exercise-registered,
+.btn-exercise-registered:hover,
+.btn-exercise[disabled],
+.btn-exercise[disabled]:hover {
+  background: #ccc !important;
+  color: #888 !important;
+  border-color: #bbb !important;
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* Empty state */
+.empty-state { color: #888; font-style: italic; }
+
+/* Calendar */
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+.calendar-title { font-size: 1.3rem; font-weight: bold; }
+
+table.calendar { table-layout: fixed; }
+table.calendar th { text-align: center; padding: 0.5rem; }
+table.calendar td {
+  vertical-align: top;
+  height: 80px;
+  padding: 0.3rem;
+  border: 1px solid #dee2e6;
+}
+.calendar-day.other-month { background: #f1f3f5; color: #adb5bd; }
+.calendar-day.today { background: #ebf5fb; }
+.day-number { font-weight: 600; margin-bottom: 0.2rem; text-align: right; }
+
+/* Body part colors */
+.bp-肩 { color: #e67e22; }
+.bp-腕 { color: #f1c40f; }
+.bp-胸 { color: #e91e63; }
+.bp-背中 { color: #8bc34a; }
+.bp-腹 { color: #9b59b6; }
+.bp-脚 { color: #00bcd4; }
+.bp-その他 { color: #95a5a6; }
+
+.bg-bp-肩 { background: #e67e22; }
+.bg-bp-腕 { background: #f1c40f; }
+.bg-bp-胸 { background: #e91e63; }
+.bg-bp-背中 { background: #8bc34a; }
+.bg-bp-腹 { background: #9b59b6; }
+.bg-bp-脚 { background: #00bcd4; }
+.bg-bp-その他 { background: #95a5a6; }
+
+.exercise-card[data-body-part="肩"] { border-left-color: #e67e22; }
+.exercise-card[data-body-part="腕"] { border-left-color: #f1c40f; }
+.exercise-card[data-body-part="胸"] { border-left-color: #e91e63; }
+.exercise-card[data-body-part="背中"] { border-left-color: #8bc34a; }
+.exercise-card[data-body-part="腹"] { border-left-color: #9b59b6; }
+.exercise-card[data-body-part="脚"] { border-left-color: #00bcd4; }
+.exercise-card[data-body-part="その他"] { border-left-color: #95a5a6; }
+
+.calendar-dots { display: flex; gap: 0.15rem; flex-wrap: wrap; justify-content: center; }
+.calendar-dot {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Calendar day link */
+.day-link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+.day-link:hover { background: #eaf2f8; }
+
+/* Workout date */
+.workout-date { color: #666; font-size: 1.1rem; }
+
+/* Inline edit inputs */
+.inline-input {
+  width: 80px;
+  padding: 0.3rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.inline-select {
+  padding: 0.3rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* Checkbox group */
+.checkbox-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.3rem; }
+.checkbox-label { display: flex; align-items: center; gap: 0.3rem; font-weight: normal; }
+
+/* Weight level control */
+.weight-level-control {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0;
+}
+.weight-level-inputs {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+.weight-level-inputs label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.weight-preset-input {
+  width: 70px;
+  padding: 0.25rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.weight-level-slider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.weight-level-slider input[type="range"] {
+  flex: 1;
+  max-width: 200px;
+  accent-color: #3498db;
+}
+.weight-level-current {
+  font-weight: 600;
+  font-size: 0.9rem;
+  min-width: 4em;
+  color: #2c3e50;
+}
+
+/* Table wrapper for horizontal scroll on mobile */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .container { padding: 0.75rem; }
+  .exercise-card { padding: 0.75rem; }
+  .exercise-card h2 { font-size: 1rem; }
+  th, td { padding: 0.35rem 0.4rem; font-size: 0.8rem; }
+  .inline-input { width: 55px; font-size: 0.8rem; padding: 0.25rem; }
+  .inline-select { font-size: 0.75rem; padding: 0.2rem; }
+  .btn-sm { padding: 0.2rem 0.4rem; font-size: 0.7rem; }
+  .exercise-card-header { flex-wrap: wrap; gap: 0.25rem; }
+  .weight-level-inputs label { font-size: 0.75rem; }
+  .weight-preset-input { width: 55px; font-size: 0.8rem; }
+  .nav-links { gap: 0.75rem; font-size: 0.85rem; }
+  .nav-email { font-size: 0.75rem; }
+  .interval-modal { padding: 1.5rem; }
+  .timer-display { font-size: 2.5rem; }
+}

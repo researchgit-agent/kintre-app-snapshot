@@ -1,0 +1,3 @@
+<%= turbo_stream.append "workout_sets_#{@workout_log.id}" do %>
+  <%= render partial: "workout_sets/workout_set", locals: { workout_set: @workout_set } %>
+<% end %>

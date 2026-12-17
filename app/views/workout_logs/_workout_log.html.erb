@@ -1,0 +1,54 @@
+
+<div class="exercise-card" id="workout_log_<%= log.id %>" style="border-left: 4px solid" data-body-part="<%= log.exercise.body_part %>" data-controller="weight-level">
+  <div class="exercise-card-header">
+    <h2><span class="bp-<%= log.exercise.body_part %>">●</span> <%= log.exercise.name %></h2>
+    <div class="exercise-card-actions">
+      <%= link_to move_up_workout_log_path(log), data: { turbo_method: :patch }, class: "btn-move" do %>&#9650;<% end %>
+      <%= link_to move_down_workout_log_path(log), data: { turbo_method: :patch }, class: "btn-move" do %>&#9660;<% end %>
+      <%= link_to "削除", workout_log_path(log), data: {turbo_method: :delete, turbo_confirm: "#{log.exercise.name}の記録を削除しますか？" }, class: "btn btn-delete btn-sm" %>
+    </div>
+  </div>
+  <%=form_with url: weight_level_update_workout_log_path(log), method: :patch, local: true, data: { controller: "inline-edit weight-level"} do %>
+    <div class="weight-level-control">
+      <div class="weight-level-inputs">
+        <label>低 <input type="number" name="workout_log[low_weight]" value="<%= log.low_weight %>" step="0.1" min="0" class="weight-preset-input" data-weight-level-target="low" placeholder="kg" value="<%= log.low_weight %>" data-action="change->inline-edit#submit" ></label>
+        <label>中 <input type="number" name="workout_log[medium_weight]" value="<%= log.medium_weight %>" step="0.1" min="0" class="weight-preset-input" data-weight-level-target="mid" placeholder="kg" data-action="change->inline-edit#submit" ></label>
+        <label>高 <input type="number" name="workout_log[high_weight]" value="<%= log.high_weight %>" step="0.1" min="0" class="weight-preset-input" data-weight-level-target="high" placeholder="kg" data-action="change->inline-edit#submit" ></label>
+      </div>
+      <div class="weight-level-slider">
+        <input type="range" min="0" max="2" value="2" step="1"
+              data-weight-level-target="slider"
+              data-action="input->weight-level#change">
+        <span class="weight-level-current" data-weight-level-target="label">高重量</span>
+
+        <button type="button" data-action="click->weight-level#apply">  
+          適用
+        </button>
+      </div>
+    </div>
+    <% end %>
+
+  <%=form_with url: bulk_update_workout_sets_path, method: :patch do %>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>セット</th>
+            <% if log.exercise.equipment_options? %><th>器具</th><% end %>
+            <th>重量 (kg)</th>
+            <th>回数</th>
+            <th>&#x2714;</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="workout_sets_<%= log.id %>">
+          <% log.workout_sets.order(:set_number).each do |set| %>
+            <%= render partial: "workout_sets/workout_set", locals: { workout_set: set } %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+  <%= link_to "セット追加", workout_log_workout_sets_path(log), data: { turbo_method: :post }, class: "btn btn-sm", style: "margin-top: 0.5rem; "%>
+  <% end %>
+</div>  

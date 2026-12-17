@@ -1,0 +1,7 @@
+<%= turbo_stream.replace "workout_sets_#{@workout_log.id}" do %>
+  <tbody id="workout_sets_<%= @workout_log.id %>">
+    <% @workout_sets.each do |set| %>
+      <%= render partial: "workout_sets/workout_set", locals: { workout_set: set } %>
+    <% end %>
+  </tbody>
+<% end %>

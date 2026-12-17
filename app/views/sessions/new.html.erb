@@ -1,0 +1,18 @@
+<h1>ログイン</h1>
+
+<%= form_with url: session_path do |f| %>
+  <div class="field">
+    <%= f.label :email_address, "メールアドレス" %>
+    <%= f.email_field :email_address, required: true, autofocus: true, autocomplete: "username", value: params[:email_address] %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password, "パスワード" %>
+    <%= f.password_field :password, required: true, autocomplete: "current-password", maxlength: 72 %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "ログイン" %>
+    <%= link_to "新規登録はこちら", new_registration_path %>
+  </div>
+<% end %>

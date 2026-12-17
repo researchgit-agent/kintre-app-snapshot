@@ -1,0 +1,51 @@
+<h1><%= @date.strftime("%Y年%m月%d日") %>のトレーニング</h1>
+
+<div data-controller="interval-timer">
+  <div id="workout_logs_list">
+    <% @workout_logs.each do |log| %>
+      <%= render partial: "workout_logs/workout_log", locals: { log: log } %>
+    <% end %>
+  </div>
+
+  <div class="interval-overlay" data-interval-timer-target="overlay" style="display: none;">
+    <div class="interval-modal">
+      <h3>インターバル</h3>
+      <div class="timer-display" data-interval-timer-target="display">01:00</div>
+      <div class="timer-controls">
+        <button data-action="interval-timer#subtract" class="btn btn-reset">-10s</button>
+        <button data-action="interval-timer#stop" class="btn btn-stop">停止</button>
+        <button data-action="interval-timer#reset" class="btn btn-reset">リセット</button>
+        <button data-action="interval-timer#add" class="btn">+10s</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="add-menu-section" data-controller="menu-selector">
+  <button class="btn" data-action="menu-selector#toggle">メニューを追加</button>
+
+  <div class="exercise-list" data-menu-selector-target="list" style="display: none;">
+    <% if @exercises.any? %>
+      <% registered_ids = @workout_logs.map(&:exercise_id) %>
+      <% @exercises.group_by(&:body_part).each do |body_part, exercises| %>
+        <h3><%= body_part %></h3>
+        <div>
+          <% exercises.each do |exercise| %>
+            <% registered = registered_ids.include?(exercise.id) %>
+            <%= form_with model: WorkoutLog.new, class: "exercise-select-form" do |f| %>
+              <%= f.hidden_field :exercise_id, value: exercise.id %>
+              <%= f.hidden_field :performed_on, value: @date %>
+              <%= f.submit exercise.name, class: "btn btn-exercise #{registered ? 'btn-exercise-registered' : ''}", disabled: registered %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <p><%= link_to "種目を登録してください", exercises_path %></p>
+    <% end %>
+  </div>
+</div>
+
+<div class="actions" style="margin-top: 2rem;">
+  <%= link_to "カレンダーに戻る", root_path %>
+</div>
